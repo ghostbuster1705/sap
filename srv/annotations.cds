@@ -180,19 +180,17 @@ annotate service.SalesByRegion with @(
       }
     ]
   },
-  UI.PresentationVariant #GrossByRegion: {
-    Text: 'Gross Revenue by Region',
-    Visualizations: ['@UI.Chart#GrossByRegion'],
-    SortOrder: [
-      {
-        $Type: 'Common.SortOrderType',
-        Property: grossAmount,
-        Descending: true
-      }
-    ]
-  },
   UI.SelectionPresentationVariant #GrossByRegion: {
     Text: 'Gross Revenue by Region',
-    PresentationVariant: '@UI.PresentationVariant#GrossByRegion'
+    PresentationVariant: {
+      Visualizations: ['@UI.Chart#GrossByRegion'],
+      SortOrder: [
+        {
+          $Type: 'Common.SortOrderType',
+          Property: grossAmount,
+          Descending: true
+        }
+      ]
+    }
   }
 );

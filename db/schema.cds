@@ -51,7 +51,7 @@ entity SalesOrderItems : cuid, managed {
 
 @readonly
 entity SalesByRegion as select from SalesOrders as so
-  inner join Customers as c on c.ID = so.customer_ID {
+  inner join Customers as c on c.ID = so.customer.ID {
     key c.region            as region,
     key so.currency         as currency,
     sum(so.grossAmount)     as grossAmount : Decimal(15, 2),

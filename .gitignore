@@ -4,3 +4,8 @@ gen/
 dist/
 db/*.db
 db/*.sqlite
+db/last-dev/
+db/src/.hdiconfig
+db/src/*.hdbmigrationtable
+srv/*.js
+srv/*.js.map

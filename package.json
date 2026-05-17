@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run build:types && npm run build:cds",
-    "build:types": "tsc --pretty",
+    "build:types": "tsc --pretty --noEmit",
     "build:cds": "cds build --production",
     "start": "cds run",
     "watch": "cds watch",
