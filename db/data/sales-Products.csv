@@ -1,0 +1,4 @@
+ID;sku;name;category;unitPrice;currency;availability
+aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa;PRD-LAP-15;Laptop 15";Hardware;1299.00;EUR;250
+bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb;PRD-MON-27;Monitor 27";Hardware;349.00;EUR;500
+cccccccc-cccc-cccc-cccc-cccccccccccc;PRD-SVC-CARE;Extended Care Plan;Services;89.00;EUR;1000
