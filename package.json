@@ -9,6 +9,9 @@
     "build:cds": "cds build --production",
     "start": "cds run",
     "watch": "cds watch",
+    "watch:cap": "cds watch",
+    "ui5:serve": "ui5 serve --config app/sales/ui5.yaml --open index.html",
+    "preview:fe": "concurrently -k -n CAP,UI5 -c green,blue \"npm run watch:cap\" \"npm run ui5:serve\"",
     "test": "npm run build"
   },
   "repository": {
@@ -27,12 +30,15 @@
     "@sap/cds": "^9.9.1"
   },
   "devDependencies": {
-    "@sap/cds-dk": "^9.9.1",
-    "@types/node": "^25.8.0",
-    "typescript": "^6.0.3",
+    "@cap-js/cds-typer": ">=0.1",
     "@cap-js/cds-types": "^0.16.0",
+    "@sap/cds-dk": "^9.9.1",
+    "@sap/ux-ui5-tooling": "^1.24.0",
+    "@types/node": "^25.8.0",
+    "@ui5/cli": "^4.0.53",
+    "concurrently": "^9.2.1",
     "tsx": "^4",
-    "@cap-js/cds-typer": ">=0.1"
+    "typescript": "^6.0.3"
   },
   "imports": {
     "#cds-models/*": "./@cds-models/*/index.js"

@@ -3,6 +3,7 @@ node_modules/
 gen/
 dist/
 db/*.db
+db/*.db-*
 db/*.sqlite
 db/last-dev/
 db/src/.hdiconfig
