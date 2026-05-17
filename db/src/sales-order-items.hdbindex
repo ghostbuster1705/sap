@@ -1,0 +1,5 @@
+INDEX "IDX_SALES_ITEMS_ORDER"
+ON "sales_SalesOrderItems" ("order_ID");
+
+INDEX "IDX_SALES_ITEMS_PRODUCT"
+ON "sales_SalesOrderItems" ("product_ID");

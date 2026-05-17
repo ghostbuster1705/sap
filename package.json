@@ -1,0 +1,75 @@
+{
+  "name": "cap-sales-analytics",
+  "version": "1.0.0",
+  "description": "SAP CAP sales analytics app with TypeScript service handlers",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:types && npm run build:cds",
+    "build:types": "tsc --pretty --noEmit",
+    "build:cds": "cds build --production",
+    "start": "cds run",
+    "watch": "cds watch",
+    "watch:cap": "cds watch",
+    "ui5:serve": "ui5 serve --config app/sales/ui5.yaml --open index.html",
+    "preview:fe": "concurrently -k -n CAP,UI5 -c green,blue \"npm run watch:cap\" \"npm run ui5:serve\"",
+    "test": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ghostbuster1705/sap.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ghostbuster1705/sap/issues"
+  },
+  "homepage": "https://github.com/ghostbuster1705/sap#readme",
+  "dependencies": {
+    "@cap-js/sqlite": "^2.4.0",
+    "@sap/cds": "^9.9.1"
+  },
+  "devDependencies": {
+    "@cap-js/cds-typer": ">=0.1",
+    "@cap-js/cds-types": "^0.16.0",
+    "@sap/cds-dk": "^9.9.1",
+    "@sap/ux-ui5-tooling": "^1.24.0",
+    "@types/node": "^25.8.0",
+    "@ui5/cli": "^4.0.53",
+    "concurrently": "^9.2.1",
+    "tsx": "^4",
+    "typescript": "^6.0.3"
+  },
+  "imports": {
+    "#cds-models/*": "./@cds-models/*/index.js"
+  },
+  "cds": {
+    "folders": {
+      "db": "db",
+      "srv": "srv",
+      "app": "app"
+    },
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "impl": "@cap-js/sqlite",
+        "credentials": {
+          "url": "db/sales.db"
+        }
+      }
+    },
+    "hana": {
+      "deploy-format": "hdbtable",
+      "journal": {
+        "change-mode": "alter"
+      }
+    },
+    "[production]": {
+      "requires": {
+        "db": {
+          "kind": "hana"
+        }
+      }
+    }
+  }
+}

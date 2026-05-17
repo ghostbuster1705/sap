@@ -1,0 +1,5 @@
+INDEX "IDX_SALES_ORDERS_CUSTOMER_DATE"
+ON "sales_SalesOrders" ("customer_ID", "orderDate");
+
+INDEX "IDX_SALES_ORDERS_STATUS_DATE"
+ON "sales_SalesOrders" ("status", "orderDate");
