@@ -2,6 +2,10 @@ specVersion: "3.2"
 metadata:
   name: sales
 type: application
+resources:
+  configuration:
+    paths:
+      webapp: app/sales/webapp
 framework:
   name: SAPUI5
   version: "1.120.0"
@@ -14,7 +18,7 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false
+        ignoreCertErrors: false
         ui5:
           path:
             - /resources
@@ -27,7 +31,7 @@ server:
       afterMiddleware: compression
       configuration:
         port: 35729
-        path: webapp
+        path: app/sales/webapp
         delay: 300
     - name: fiori-tools-preview
       afterMiddleware: fiori-tools-appreload
